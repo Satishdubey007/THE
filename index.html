@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish ❤️ Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0d0608;
+  color: #f5ede8;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* PETALS */
+.petal {
+  position: fixed;
+  top: -40px;
+  font-size: 18px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+@keyframes fall {
+  0% { transform: translateY(-40px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(180,30,60,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(120,10,40,0.12) 0%, transparent 60%);
+}
+.rose-top {
+  font-size: 64px;
+  margin-bottom: 24px;
+  animation: pulse 2.5s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.hero-for {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(255,160,160,0.6);
+  margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 12vw, 110px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 0.95;
+  position: relative; z-index: 1;
+  text-shadow: 0 0 80px rgba(220,80,100,0.4);
+  animation: fadeIn 1.2s ease both;
+}
+.hero-name .heart-letter { color: #e8405a; }
+.hero-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 28px 0;
+  position: relative; z-index: 1;
+  animation: fadeIn 1.2s 0.3s ease both;
+}
+.hero-divider span { color: rgba(255,255,255,0.15); font-size: 12px; letter-spacing: 8px; }
+.hero-divider .heart { color: #e8405a; font-size: 20px; animation: pulse 2s infinite; }
+.hero-subtitle {
+  font-size: clamp(18px, 3vw, 26px);
+  font-style: italic;
+  color: rgba(255,220,220,0.75);
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 480px;
+  position: relative; z-index: 1;
+  animation: fadeIn 1.2s 0.5s ease both;
+}
+.scroll-hint {
+  position: absolute; bottom: 32px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  font-family: 'DM Sans', sans-serif;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* REASONS */
+.reasons {
+  padding: 100px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.sec-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #e8405a;
+  margin-bottom: 16px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  margin-bottom: 56px;
+  color: #fff;
+}
+.sec-title em { color: #e8405a; font-style: italic; }
+.reasons-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+.reason-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,100,120,0.15);
+  padding: 28px 24px;
+  border-radius: 2px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.reason-card:hover {
+  background: rgba(232,64,90,0.08);
+  border-color: rgba(232,64,90,0.35);
+}
+.reason-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: rgba(232,64,90,0.25);
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.reason-text {
+  font-size: 16px;
+  color: rgba(255,220,215,0.8);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* LETTER */
+.letter-section {
+  padding: 80px 24px 100px;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+.letter-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,100,120,0.12);
+  padding: 52px 48px;
+  position: relative;
+}
+.letter-box::before, .letter-box::after {
+  content: '❋';
+  position: absolute;
+  font-size: 20px;
+  color: rgba(232,64,90,0.3);
+}
+.letter-box::before { top: 20px; left: 24px; }
+.letter-box::after { bottom: 20px; right: 24px; }
+.letter-greeting {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: rgba(255,200,200,0.7);
+  margin-bottom: 28px;
+}
+.letter-body {
+  font-size: 18px;
+  line-height: 2;
+  color: rgba(255,230,225,0.85);
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+.letter-body strong { color: #fff; font-weight: 400; }
+.letter-sign {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: #e8405a;
+}
+
+/* PROPOSAL */
+.proposal {
+  padding: 80px 24px 120px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.proposal::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(180,20,50,0.2) 0%, transparent 70%);
+}
+.big-question {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 8vw, 90px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.big-question .q-name { color: #e8405a; }
+.proposal-sub {
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,200,200,0.65);
+  margin-bottom: 60px;
+  position: relative; z-index: 1;
+}
+.btns {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.btn-yes {
+  background: #e8405a;
+  color: #fff;
+  border: none;
+  padding: 18px 56px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.btn-yes:hover { background: #c42d47; transform: scale(1.04); }
+.btn-no {
+  background: transparent;
+  color: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 18px 40px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.2s;
+  letter-spacing: 2px;
+}
+.btn-no:hover { color: rgba(255,255,255,0.5); }
+
+/* RESPONSE */
+#response-msg {
+  display: none;
+  margin-top: 48px;
+  position: relative; z-index: 1;
+}
+#response-msg .big-emoji { font-size: 72px; margin-bottom: 20px; animation: pulse 1.5s infinite; }
+#response-msg h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+#response-msg p {
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,200,200,0.75);
+}
+
+/* FOOTER */
+footer {
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+footer p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.2);
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 2px;
+}
+footer span { color: #e8405a; }
+
+@media (max-width: 600px) {
+  .letter-box { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- FALLING PETALS -->
+<div id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="rose-top">🌹</div>
+  <p class="hero-for">A special message for</p>
+  <h1 class="hero-name">S<span class="heart-letter">a</span>b<span class="heart-letter">a</span></h1>
+  <div class="hero-divider">
+    <span>— — —</span>
+    <span class="heart">♥</span>
+    <span>— — —</span>
+  </div>
+  <p class="hero-subtitle">Kuch baatein dil mein reh jaati hain... aaj main woh kehna chahta hoon.</p>
+  <div class="scroll-hint">▼ &nbsp; scroll karo &nbsp; ▼</div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons">
+  <p class="sec-label">✦ Wajahaat</p>
+  <h2 class="sec-title">Kyun tum <em>khaas</em> ho mere liye</h2>
+  <div class="reasons-list">
+    <div class="reason-card">
+      <div class="reason-num">01</div>
+      <p class="reason-text">Teri muskurahat dekh ke mera poora din ban jaata hai.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">02</div>
+      <p class="reason-text">Tu samjhti hai bina bole — yeh duniya mein bahut rare hai.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">03</div>
+      <p class="reason-text">Tere saath waqt guzaarna feel hota hai jaise waqt ruk jaaye.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">04</div>
+      <p class="reason-text">Teri aankhon mein mujhe apna future dikhta hai.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">05</div>
+      <p class="reason-text">Tu nahi hoti toh yeh zindagi adhuri lagti.</p>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">06</div>
+      <p class="reason-text">Har subah uthke pehli baar tera hi khayal aata hai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <p class="sec-label">✦ Dil ki baat</p>
+  <h2 class="sec-title" style="margin-bottom:40px;">Ek <em>khat</em> tumhare liye</h2>
+  <div class="letter-box">
+    <p class="letter-greeting">Meri pyaari Saba,</p>
+    <p class="letter-body">
+      Pata nahi kab se yeh dil teri taraf khichta chala gaya.<br>
+      Tumse baat karna, tumhara hansna, tumhara saath — <strong>yeh sab mujhe ek alag hi chain deta hai.</strong><br><br>
+      Bahut baar socha, bahut baar ruka... lekin aaj dil ne kaha —<br>
+      <strong>agar nahi bola, toh hamesha pachtaunga.</strong><br><br>
+      Isliye aaj seedha dil se keh raha hoon —<br>
+      <em>tum meri zindagi ka sabse khoobsurat hissa ho.</em>
+    </p>
+    <p class="letter-sign">— Satish 🌹</p>
+  </div>
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal">
+  <h2 class="big-question">Kya tum meri<br><span class="q-name">Girlfriend</span> banogi?</h2>
+  <p class="proposal-sub">Dil dhadak raha hai... par tumhara intezaar hai 🌹</p>
+  <div class="btns">
+    <button class="btn-yes" onclick="sayYes()">Haan 💕</button>
+    <button class="btn-no" id="noBtn" onmouseenter="moveBtn(this)" onclick="sayNo()">Nahi...</button>
+  </div>
+  <div id="response-msg">
+    <div class="big-emoji" id="resp-emoji">💖</div>
+    <h2 id="resp-title">Shukriya Saba!</h2>
+    <p id="resp-text">Yeh dil ki baat sun ne ke liye.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with <span>♥</span> by Satish &nbsp;·&nbsp; Sirf Saba ke liye</p>
+</footer>
+
+<script>
+// Falling petals
+const petalContainer = document.getElementById('petals');
+const petalEmojis = ['🌸','🌹','❤️','🌺','💕','✿','🌷'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (6 + Math.random() * 10) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.fontSize = (14 + Math.random() * 14) + 'px';
+  petalContainer.appendChild(p);
+}
+
+// No button runs away
+function moveBtn(btn) {
+  const x = (Math.random() - 0.5) * 300;
+  const y = (Math.random() - 0.5) * 200;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+  btn.style.transition = 'transform 0.3s ease';
+}
+
+function sayYes() {
+  document.querySelector('.btns').style.display = 'none';
+  const msg = document.getElementById('response-msg');
+  msg.style.display = 'block';
+  document.getElementById('resp-emoji').textContent = '💖🎉🌹';
+  document.getElementById('resp-title').textContent = 'Haan!! Shukriya Saba! 💕';
+  document.getElementById('resp-text').textContent = 'Tumne meri zindagi roshan kar di... I love you! 🌹';
+  // extra petals
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = '💖';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (3 + Math.random() * 4) + 's';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.style.fontSize = (20 + Math.random() * 16) + 'px';
+    petalContainer.appendChild(p);
+  }
+}
+
+function sayNo() {
+  const msg = document.getElementById('response-msg');
+  document.querySelector('.btns').style.display = 'none';
+  msg.style.display = 'block';
+  document.getElementById('resp-emoji').textContent = '🥺';
+  document.getElementById('resp-title').textContent = 'Koi baat nahi...';
+  document.getElementById('resp-text').textContent = 'Par dil mein umeed hamesha rahegi. 🌹';
+}
+</script>
+</body>
+</html>
